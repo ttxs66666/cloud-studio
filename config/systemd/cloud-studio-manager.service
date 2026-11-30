@@ -1,0 +1,18 @@
+[Unit]
+Description=Cloud Studio Isolated Instance Manager (Orca & T3 Provisioning + Lifecycle)
+Requires=cloud-studio-manager.socket
+After=cloud-studio-manager.socket network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/cloud-studio/server/manager
+Environment=PYTHONUNBUFFERED=1
+Environment=CLOUD_STUDIO_MANAGER_CONFIG=/etc/cloud-studio/manager.json
+ExecStart=/opt/cloud-studio/.venv/bin/python /opt/cloud-studio/server/manager/manager_service.py
+Restart=on-failure
+RestartSec=3
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

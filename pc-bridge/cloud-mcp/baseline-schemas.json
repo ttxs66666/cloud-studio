@@ -1,0 +1,589 @@
+{
+  "execute_command": {
+    "properties": {
+      "command": {
+        "title": "Command",
+        "type": "string"
+      },
+      "working_dir": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Working Dir"
+      },
+      "timeout": {
+        "default": 60,
+        "title": "Timeout",
+        "type": "number"
+      },
+      "max_output_chars": {
+        "default": 200000,
+        "title": "Max Output Chars",
+        "type": "integer"
+      },
+      "env": {
+        "anyOf": [
+          {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Env"
+      }
+    },
+    "required": [
+      "command"
+    ],
+    "title": "execute_commandArguments",
+    "type": "object"
+  },
+  "start_task": {
+    "properties": {
+      "program": {
+        "title": "Program",
+        "type": "string"
+      },
+      "args": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Args"
+      },
+      "working_dir": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Working Dir"
+      },
+      "env": {
+        "anyOf": [
+          {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Env"
+      }
+    },
+    "required": [
+      "program"
+    ],
+    "title": "start_taskArguments",
+    "type": "object"
+  },
+  "check_status": {
+    "properties": {
+      "task_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Task Id"
+      },
+      "details": {
+        "default": false,
+        "title": "Details",
+        "type": "boolean"
+      }
+    },
+    "title": "check_statusArguments",
+    "type": "object"
+  },
+  "read_log": {
+    "properties": {
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "lines": {
+        "default": 50,
+        "title": "Lines",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "title": "read_logArguments",
+    "type": "object"
+  },
+  "stop_task": {
+    "properties": {
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "title": "stop_taskArguments",
+    "type": "object"
+  },
+  "list_dir": {
+    "properties": {
+      "dir_path": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Dir Path"
+      }
+    },
+    "title": "list_dirArguments",
+    "type": "object"
+  },
+  "upload": {
+    "$defs": {
+      "TransferItem": {
+        "properties": {
+          "server_path": {
+            "title": "Server Path",
+            "type": "string"
+          },
+          "windows_path": {
+            "title": "Windows Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "server_path",
+          "windows_path"
+        ],
+        "title": "TransferItem",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/TransferItem"
+        },
+        "title": "Items",
+        "type": "array"
+      },
+      "verify": {
+        "default": true,
+        "title": "Verify",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "title": "uploadArguments",
+    "type": "object"
+  },
+  "download": {
+    "$defs": {
+      "TransferItem": {
+        "properties": {
+          "server_path": {
+            "title": "Server Path",
+            "type": "string"
+          },
+          "windows_path": {
+            "title": "Windows Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "server_path",
+          "windows_path"
+        ],
+        "title": "TransferItem",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/TransferItem"
+        },
+        "title": "Items",
+        "type": "array"
+      },
+      "verify": {
+        "default": true,
+        "title": "Verify",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "title": "downloadArguments",
+    "type": "object"
+  },
+  "get_context": {
+    "properties": {},
+    "title": "get_contextArguments",
+    "type": "object"
+  },
+  "read_file": {
+    "properties": {
+      "path": {
+        "title": "Path",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "title": "Offset",
+        "type": "integer"
+      },
+      "limit": {
+        "default": 200,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "encoding": {
+        "default": "utf-8",
+        "title": "Encoding",
+        "type": "string"
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "title": "read_fileArguments",
+    "type": "object"
+  },
+  "write_file": {
+    "properties": {
+      "path": {
+        "title": "Path",
+        "type": "string"
+      },
+      "content": {
+        "title": "Content",
+        "type": "string"
+      },
+      "expected_sha256": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Expected Sha256"
+      }
+    },
+    "required": [
+      "path",
+      "content"
+    ],
+    "title": "write_fileArguments",
+    "type": "object"
+  },
+  "edit_file": {
+    "properties": {
+      "path": {
+        "title": "Path",
+        "type": "string"
+      },
+      "old_text": {
+        "title": "Old Text",
+        "type": "string"
+      },
+      "new_text": {
+        "title": "New Text",
+        "type": "string"
+      },
+      "expected_sha256": {
+        "title": "Expected Sha256",
+        "type": "string"
+      },
+      "replace_all": {
+        "default": false,
+        "title": "Replace All",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "path",
+      "old_text",
+      "new_text",
+      "expected_sha256"
+    ],
+    "title": "edit_fileArguments",
+    "type": "object"
+  },
+  "search_files": {
+    "properties": {
+      "pattern": {
+        "title": "Pattern",
+        "type": "string"
+      },
+      "path": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Path"
+      },
+      "content": {
+        "default": false,
+        "title": "Content",
+        "type": "boolean"
+      },
+      "max_results": {
+        "default": 100,
+        "title": "Max Results",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "pattern"
+    ],
+    "title": "search_filesArguments",
+    "type": "object"
+  },
+  "list_directory": {
+    "properties": {
+      "path": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Path"
+      },
+      "depth": {
+        "default": 1,
+        "title": "Depth",
+        "type": "integer"
+      },
+      "max_entries": {
+        "default": 200,
+        "title": "Max Entries",
+        "type": "integer"
+      }
+    },
+    "title": "list_directoryArguments",
+    "type": "object"
+  },
+  "make_directory": {
+    "properties": {
+      "path": {
+        "title": "Path",
+        "type": "string"
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "title": "make_directoryArguments",
+    "type": "object"
+  },
+  "move_file": {
+    "properties": {
+      "source": {
+        "title": "Source",
+        "type": "string"
+      },
+      "destination": {
+        "title": "Destination",
+        "type": "string"
+      }
+    },
+    "required": [
+      "source",
+      "destination"
+    ],
+    "title": "move_fileArguments",
+    "type": "object"
+  },
+  "read_image": {
+    "properties": {
+      "path": {
+        "title": "Path",
+        "type": "string"
+      },
+      "max_size": {
+        "default": 1600,
+        "title": "Max Size",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "title": "read_imageArguments",
+    "type": "object"
+  },
+  "start_process": {
+    "properties": {
+      "program": {
+        "title": "Program",
+        "type": "string"
+      },
+      "args": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Args"
+      },
+      "working_dir": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Working Dir"
+      },
+      "env": {
+        "anyOf": [
+          {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Env"
+      }
+    },
+    "required": [
+      "program"
+    ],
+    "title": "start_processArguments",
+    "type": "object"
+  },
+  "write_stdin": {
+    "properties": {
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "text": {
+        "default": "",
+        "title": "Text",
+        "type": "string"
+      },
+      "close": {
+        "default": false,
+        "title": "Close",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "title": "write_stdinArguments",
+    "type": "object"
+  },
+  "read_output": {
+    "properties": {
+      "task_id": {
+        "title": "Task Id",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "title": "Offset",
+        "type": "integer"
+      },
+      "max_bytes": {
+        "default": 32000,
+        "title": "Max Bytes",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "title": "read_outputArguments",
+    "type": "object"
+  },
+  "desktop": {
+    "properties": {
+      "operation": {
+        "additionalProperties": true,
+        "title": "Operation",
+        "type": "object"
+      }
+    },
+    "required": [
+      "operation"
+    ],
+    "title": "desktopArguments",
+    "type": "object"
+  },
+  "desktop_release": {
+    "properties": {},
+    "title": "desktop_releaseArguments",
+    "type": "object"
+  }
+}

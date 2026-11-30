@@ -1,0 +1,25 @@
+{
+  "apps": {
+    "http": {
+      "servers": {
+        "cloud_studio": {
+          "listen": [":443"],
+          "routes": [
+            {
+              "match": [{ "host": ["studio.example.com"], "path": ["/_tenant/*", "/_access/*"] }],
+              "handle": [{ "handler": "reverse_proxy", "upstreams": [{ "dial": "127.0.0.1:18468" }] }]
+            },
+            {
+              "match": [{ "host": ["studio.example.com"], "path": ["/pc-relay/*"] }],
+              "handle": [{ "handler": "reverse_proxy", "upstreams": [{ "dial": "127.0.0.1:18788" }] }]
+            },
+            {
+              "match": [{ "host": ["studio.example.com"] }],
+              "handle": [{ "handler": "reverse_proxy", "upstreams": [{ "dial": "127.0.0.1:18468" }] }]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

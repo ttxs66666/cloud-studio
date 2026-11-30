@@ -1,0 +1,34 @@
+# Secrets & runtime state (NEVER commit)
+private/
+*.dpapi
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.key
+*.pem
+.env
+.env.*
+config/gateway.json
+config/manager.json
+config/caddy.json
+desktop/build/public-auth.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.build-venv/
+*.egg-info/
+.pytest_cache/
+
+# .NET / Desktop builds
+desktop/src/*/bin/
+desktop/src/*/obj/
+desktop/out/
+pc-bridge/local-backend/build/
+pc-bridge/local-backend/dist/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+[Unit]
+Description=Cloud Studio Isolated Instance Manager Socket
+
+[Socket]
+ListenStream=/run/cloud-studio-manager/admin.sock
+SocketUser=root
+SocketGroup=cloud-studio-gw
+SocketMode=0660
+DirectoryMode=0750
+RemoveOnStop=true
+
+[Install]
+WantedBy=sockets.target

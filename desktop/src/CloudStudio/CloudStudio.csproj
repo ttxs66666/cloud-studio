@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>CloudStudio</AssemblyName>
+    <RootNamespace>OrcaWorkbench</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\studio.ico</ApplicationIcon>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>3.0.0</Version>
+    <Product>云端工作室</Product>
+    <AssemblyTitle>云端工作室</AssemblyTitle>
+    <Description>云端工作室桌面版 (Cloud Studio Desktop)</Description>
+    <Copyright>Cloud Studio Contributors (MIT)</Copyright>
+    <Deterministic>true</Deterministic>
+    <DebugType>embedded</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+    <BuildInParallel>false</BuildInParallel>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\studio.ico" LogicalName="studio.ico" />
+    <None Include="ui\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Optional deployment config passed by desktop/build/build.ps1; never commit private credentials. -->
+  <ItemGroup Condition="'$(CloudStudioConfig)' != ''">
+    <EmbeddedResource Include="$(CloudStudioConfig)" LogicalName="launcher-config.json" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(CloudStudioUpdateConfig)' != ''">
+    <EmbeddedResource Include="$(CloudStudioUpdateConfig)" LogicalName="update-config.json" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(CloudStudioBackendDir)' != ''">
+    <None Include="$(CloudStudioBackendDir)\**\*" Link="backend\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

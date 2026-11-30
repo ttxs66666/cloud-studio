@@ -1,0 +1,36 @@
+{
+  "instances": [
+    {
+      "id": "primary-orca",
+      "name": "主 Orca 工作室",
+      "kind": "orca",
+      "isolation": "shared",
+      "managed": false,
+      "serviceUnit": "orca.service",
+      "relayStateDir": "/var/lib/cloud-studio/pc-relay"
+    },
+    {
+      "id": "primary-t3",
+      "name": "主 T3 Code",
+      "kind": "t3",
+      "isolation": "shared",
+      "managed": false,
+      "serviceUnit": "t3-code.service",
+      "relayStateDir": "/var/lib/cloud-studio/pc-relay-t3"
+    }
+  ],
+  "agents": [
+    {
+      "id": "claude-shared",
+      "name": "Claude",
+      "provider": "claude",
+      "instanceIds": ["primary-orca", "primary-t3"]
+    },
+    {
+      "id": "codex-shared",
+      "name": "Codex",
+      "provider": "codex",
+      "instanceIds": ["primary-orca", "primary-t3"]
+    }
+  ]
+}

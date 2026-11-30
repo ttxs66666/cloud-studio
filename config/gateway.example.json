@@ -1,0 +1,36 @@
+{
+  "authOrigin": "https://studio.example.com",
+  "listenHost": "127.0.0.1",
+  "listenPort": 18468,
+  "stateDb": "/var/lib/cloud-studio/gateway.sqlite3",
+  "sharedOriginRouting": true,
+  "isolatedSocketRoot": "/run/cloud-studio",
+  "isolatedT3Ports": [28443, 28444, 28445, 28446, 28447, 28448, 28449, 28450],
+  "instanceInventory": {
+    "snapshotPath": "/var/lib/cloud-studio/inventory.json",
+    "maxAgeSeconds": 180
+  },
+  "instanceCreation": {
+    "socketPath": "/run/cloud-studio-manager/admin.sock",
+    "creatorsFile": "/etc/cloud-studio/creators.json"
+  },
+  "instances": {
+    "primary": {
+      "origin": "https://studio.example.com",
+      "kind": "orca",
+      "accessUpstream": "http://127.0.0.1:18443",
+      "relayUpstream": "http://127.0.0.1:18788",
+      "internalInvite": "REPLACE_WITH_32_PLUS_CHAR_RANDOM_ORCA_ACCESS_TOKEN",
+      "internalRegistrationKey": "REPLACE_WITH_32_PLUS_CHAR_RANDOM_RELAY_REG_KEY",
+      "legacyDeviceScope": false
+    }
+  },
+  "t3": {
+    "instanceId": "primary",
+    "pairUpstream": "http://127.0.0.1:18453",
+    "relayUpstream": "http://127.0.0.1:18789",
+    "pairKey": "REPLACE_WITH_32_PLUS_CHAR_RANDOM_T3_PAIR_KEY",
+    "internalRegistrationKey": "REPLACE_WITH_32_PLUS_CHAR_RANDOM_T3_RELAY_REG_KEY"
+  },
+  "accounts": []
+}

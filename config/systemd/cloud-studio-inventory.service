@@ -1,0 +1,9 @@
+[Unit]
+Description=Cloud Studio Instance Inventory Snapshot Collector
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/cloud-studio/server/manager
+Environment=CLOUD_STUDIO_MANAGER_CONFIG=/etc/cloud-studio/manager.json
+ExecStart=/opt/cloud-studio/.venv/bin/python /opt/cloud-studio/server/manager/inventory_collector.py --output /var/lib/cloud-studio/inventory.json
